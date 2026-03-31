@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  billing-service:
+    build: ./billing-service
+    container_name: billing-service
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./database:/app/database
+    restart: always
+    depends_on:
+      - sync-service
+
+  sync-service:
+    build: ./sync-service
+    container_name: sync-service
+    volumes:
+      - ./database:/app/database
+    restart: always
